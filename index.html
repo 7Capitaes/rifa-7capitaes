@@ -36,6 +36,7 @@
       <h2>Prêmios</h2>
       <p class="sub">Garanta o seu número e concorra a:</p>
       <div class="prizes" id="prizes"></div>
+      <p class="prize-note">Imagens meramente ilustrativas.</p>
       <div class="cta-bar">
         <a class="btn" href="#numeros">Escolher meu número</a>
       </div>
@@ -60,7 +61,8 @@
       </div>
       <div id="board" aria-live="polite"></div>
       <div class="notice" id="notice" hidden>
-        <b>Os próximos números ainda não aparecem.</b> Eles só são liberados depois que todos os números do lote atual forem vendidos, de 100 em 100. Quando isso acontecer, este quadro mostra os 100 seguintes automaticamente.
+        <p id="notice-prox"><b>Os próximos números ainda não aparecem.</b> Eles só são liberados depois que todos os números do lote atual forem vendidos, de 100 em 100. Quando isso acontecer, este quadro mostra os 100 seguintes automaticamente.</p>
+        <p id="notice-preco"></p>
       </div>
       <div class="cta-bar">
         <a class="btn btn-primary" id="ig-board" href="#" target="_blank" rel="noopener"></a>
@@ -108,11 +110,17 @@
   // Valores
   $("price-chip").innerHTML =
     '<div><b>'+brl(C.PRECO_UNITARIO)+'</b><small>cada número</small></div>'+
-    '<div class="promo"><b>'+C.PROMO_QTD+' por '+brl(C.PROMO_PRECO)+'</b><small>promoção</small></div>';
+    '<div class="promo"><b>'+C.PROMO_QTD+' por '+brl(C.PROMO_PRECO)+'</b><small>promoção</small></div>'+
+    (C.DATA_SORTEIO?'<div><b></b><small>data do sorteio</small></div>':'');
+  if(C.DATA_SORTEIO) $("price-chip").lastElementChild.querySelector("b").textContent=C.DATA_SORTEIO;
 
   // Prêmios
-  $("prizes").innerHTML = C.PREMIOS.map(p=>'<div class="prize"><h3></h3><p></p></div>').join("");
-  [...$("prizes").children].forEach((el,i)=>{ el.querySelector("h3").textContent=C.PREMIOS[i].titulo; el.querySelector("p").textContent=C.PREMIOS[i].descricao; });
+  $("prizes").innerHTML = C.PREMIOS.map(p=>'<div class="prize">'+(p.imagem?'<div class="foto"><img loading="lazy" alt=""><span>Imagem ilustrativa</span></div>':'')+'<h3></h3><p></p></div>').join("");
+  [...$("prizes").children].forEach((el,i)=>{
+    const p=C.PREMIOS[i];
+    el.querySelector("h3").textContent=p.titulo; el.querySelector("p").textContent=p.descricao;
+    const im=el.querySelector("img"); if(im){ im.src=p.imagem; im.alt=p.descricao+" (imagem ilustrativa)"; }
+  });
 
   // Informações
   const vazio='<span class="vazio">A definir</span>';
@@ -120,7 +128,7 @@
   $("info-list").innerHTML =
     '<div class="info-card"><h3>Data do sorteio</h3><p>'+(C.DATA_SORTEIO?esc(C.DATA_SORTEIO):vazio)+'</p></div>'+
     '<div class="info-card"><h3>Período de vendas</h3><p>'+(C.PERIODO_VENDAS?esc(C.PERIODO_VENDAS):vazio)+'</p></div>'+
-    '<div class="info-card"><h3>Valores</h3><p>'+brl(C.PRECO_UNITARIO)+' por número.<br>Promoção: '+C.PROMO_QTD+' números por '+brl(C.PROMO_PRECO)+'.</p></div>';
+    '<div class="info-card"><h3>Valores</h3><p>'+brl(C.PRECO_UNITARIO)+' por número.<br>Promoção: '+C.PROMO_QTD+' números por '+brl(C.PROMO_PRECO)+'.<br>Os preços são os mesmos em todos os lotes.</p></div>';
   $("extras").innerHTML = (C.INFO_EXTRA||[]).map(t=>'<li>'+esc(t)+'</li>').join("");
 
   // Quadro
@@ -153,7 +161,9 @@
     $("bar").style.width=(vend/total*100)+"%";
     $("progress-txt").textContent=vend+" vendidos, "+(total-vend)+" disponíveis neste lote";
     $("progress").hidden=false; $("legend").hidden=false;
-    $("notice").hidden = (lote>=nLotes-1);
+    $("notice").hidden = false;
+    $("notice-prox").hidden = (lote>=nLotes-1);
+    $("notice-preco").innerHTML = "<b>Os preços não mudam entre os lotes.</b> Do primeiro ao último número, cada um custa "+brl(C.PRECO_UNITARIO)+" e a promoção de "+C.PROMO_QTD+" números por "+brl(C.PROMO_PRECO)+" vale em todos os lotes.";
   }
 
   async function carregar(){

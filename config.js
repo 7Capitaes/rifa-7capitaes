@@ -21,14 +21,15 @@ window.RIFA = {
   PROMO_PRECO: 12,       // ...por este valor (R$)
 
   // --- Datas (deixe "" enquanto não definidas) ---
-  DATA_SORTEIO: "",       // ex.: "20/12/2026 às 19h"
-  PERIODO_VENDAS: "",     // ex.: "01/12/2026 a 15/12/2026"
+  DATA_SORTEIO: "28/01/2027",   // ex.: "20/12/2026 às 19h"
+  PERIODO_VENDAS: "04/12/2026 a 28/01/2027",
 
   // --- Prêmios (troque os textos quando definidos) ---
   PREMIOS: [
-    { titulo: "1º prêmio", descricao: "A definir" },
-    { titulo: "2º prêmio", descricao: "A definir" },
-    { titulo: "3º prêmio", descricao: "A definir" }
+    { titulo: "1º prêmio", descricao: "Kit de utensílios para churrasco", imagem: "premio-1.jpg" },
+    { titulo: "2º prêmio", descricao: "Cooler e copo térmico",            imagem: "premio-2.jpg" },
+    { titulo: "3º prêmio", descricao: "Carnes para churrasco",            imagem: "premio-3.jpg" },
+    { titulo: "4º prêmio", descricao: "Abadá do bloco \"Diga Q Valeu\"",  imagem: "premio-4.jpg" }
   ],
 
   // --- Informações adicionais (uma por linha; lista pode ficar vazia) ---
